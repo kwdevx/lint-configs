@@ -1,0 +1,14 @@
+# Paste into the workspace root Cargo.toml, then add to every member crate:
+#   [lints]
+#   workspace = true
+# Single-crate projects: use [lints.clippy] / [lints.rust] instead of [workspace.lints.*].
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+allow_attributes_without_reason = "warn"
+unwrap_used = "deny"
+expect_used = "deny"
+undocumented_unsafe_blocks = "deny"

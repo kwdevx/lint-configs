@@ -13,6 +13,7 @@ curl -fsSL https://raw.githubusercontent.com/kwdevx/lint-configs/main/rust/rustf
 |---|---|
 | `rust/clippy.toml` | clippy (`msrv`) |
 | `rust/rustfmt.toml` | rustfmt (edition 2024, width 100) |
+| `rust/lints.toml` | `[workspace.lints]` block for Cargo.toml (see below) |
 | `python/ruff.toml` | ruff |
 | `swift/.swiftlint.yml` | SwiftLint |
 
@@ -21,7 +22,7 @@ curl -fsSL https://raw.githubusercontent.com/kwdevx/lint-configs/main/rust/rustf
 ```yaml
 repos:
   - repo: https://github.com/kwdevx/lint-configs
-    rev: v1.3.0
+    rev: v1.4.0
     hooks:
       - id: rust-format-check
         args: ['--manifest-path', 'Cargo.toml', '--all']
@@ -43,6 +44,22 @@ repos:
 | `dotnet-lint` | `dotnet format analyzers --verify-no-changes` |
 
 All hooks use tools already on `PATH` and take their paths from `args`.
+
+## Rust lints in Cargo.toml
+
+`rust/lints.toml` puts the lint policy in `Cargo.toml`, so plain `cargo clippy` (editors, agents, hooks) enforces it
+without extra flags. Paste it into the workspace root `Cargo.toml` and add `[lints] workspace = true` to each member.
+
+| Lint | Level | Why |
+|---|---|---|
+| `clippy::pedantic` | warn | stricter defaults |
+| `clippy::allow_attributes_without_reason` | warn | every `#[allow]` needs `reason = "..."` |
+| `clippy::unwrap_used`, `clippy::expect_used` | deny | return errors instead of panicking |
+| `clippy::undocumented_unsafe_blocks` | deny | every `unsafe` block needs a `// SAFETY:` comment |
+| `unsafe_op_in_unsafe_fn` | deny | unsafe calls inside `unsafe fn` still need their own `unsafe` block |
+
+Tests that need `unwrap`: add `#[allow(clippy::unwrap_used, reason = "test")]` on the test module,
+or set `allow-unwrap-in-tests = true` and `allow-expect-in-tests = true` in `clippy.toml`.
 
 ## Rust builds across worktrees
 
