@@ -1,0 +1,56 @@
+# Hooks for pre-commit (https://pre-commit.com). Every hook runs a tool already on PATH
+# (language: system) and takes its paths from `args`, so pass_filenames is off.
+# Callers in monorepos scope each hook with `files:` and `args: ['--manifest-path', ...]`.
+
+# --- Rust -------------------------------------------------------------------
+- id: rust-format-check
+  name: Rust format check (cargo fmt)
+  entry: cargo fmt --check
+  language: system
+  files: \.(rs|toml)$
+  pass_filenames: false
+
+- id: rust-lint
+  name: Rust lint (cargo clippy)
+  description: Pass clippy flags after '--', e.g. ['--', '-D', 'warnings', '-W', 'clippy::pedantic'].
+  entry: cargo clippy
+  language: system
+  files: \.(rs|toml)$
+  pass_filenames: false
+
+- id: rust-build
+  name: Rust build check (cargo check)
+  entry: cargo check
+  language: system
+  files: \.(rs|toml)$
+  pass_filenames: false
+
+# --- Python -----------------------------------------------------------------
+- id: python-format-check
+  name: Python format check (ruff format)
+  entry: ruff format --check
+  language: system
+  types: [python]
+  pass_filenames: false
+
+- id: python-lint
+  name: Python lint (ruff check)
+  entry: ruff check
+  language: system
+  types: [python]
+  pass_filenames: false
+
+# --- Swift (macOS only; callers usually set stages: [manual]) ---------------
+- id: swift-lint
+  name: Swift lint (swiftlint)
+  entry: swiftlint lint --quiet
+  language: system
+  types: [swift]
+  pass_filenames: false
+
+- id: swift-format-check
+  name: Swift format check (swiftformat)
+  entry: swiftformat --lint
+  language: system
+  types: [swift]
+  pass_filenames: false
