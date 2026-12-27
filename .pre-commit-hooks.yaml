@@ -54,3 +54,19 @@
   language: system
   types: [swift]
   pass_filenames: false
+
+# --- .NET -------------------------------------------------------------------
+# Pass the solution or project as the only arg, e.g. ['src/App.slnx'].
+- id: dotnet-format-check
+  name: .NET format check (whitespace + style)
+  entry: bash -c 'dotnet format whitespace --verify-no-changes "$@" && dotnet format style --verify-no-changes "$@"' --
+  language: system
+  types_or: [c#, xml]
+  pass_filenames: false
+
+- id: dotnet-lint
+  name: .NET analyzers (dotnet format analyzers)
+  entry: dotnet format analyzers --verify-no-changes
+  language: system
+  types_or: [c#, xml]
+  pass_filenames: false
