@@ -22,7 +22,7 @@ curl -fsSL https://raw.githubusercontent.com/kwdevx/lint-configs/main/rust/rustf
 ```yaml
 repos:
   - repo: https://github.com/kwdevx/lint-configs
-    rev: v1.4.0
+    rev: v1.5.0
     hooks:
       - id: rust-format-check
         args: ['--manifest-path', 'Cargo.toml', '--all']
@@ -42,8 +42,27 @@ repos:
 | `swift-format-check` | `swiftformat --lint` |
 | `dotnet-format-check` | `dotnet format whitespace` + `style`, `--verify-no-changes` |
 | `dotnet-lint` | `dotnet format analyzers --verify-no-changes` |
+| `strip-ai-trailers` | commit-msg: removes AI `Co-authored-by` / `Made-with` trailers and "Generated with" lines |
 
 All hooks use tools already on `PATH` and take their paths from `args`.
+
+### strip-ai-trailers
+
+Removes AI attribution that agents add to commit messages, whichever agent commits:
+`Co-authored-by`, `Made-with`, `Generated-by` and `Assisted-by` trailers naming Claude, Anthropic, Codex,
+OpenAI, ChatGPT, Cursor, Copilot, Gemini, Aider or Windsurf, plus "Generated with Claude Code"-style lines.
+Human co-authors stay.
+
+```yaml
+default_install_hook_types: [pre-commit, commit-msg]
+repos:
+  - repo: https://github.com/kwdevx/lint-configs
+    rev: v1.5.0
+    hooks:
+      - id: strip-ai-trailers
+```
+
+Then run `pre-commit install` once per clone (it installs both hook types).
 
 ## Rust lints in Cargo.toml
 

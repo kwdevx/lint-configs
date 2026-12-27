@@ -70,3 +70,13 @@
   language: system
   types_or: [c#, xml]
   pass_filenames: false
+
+# --- Commit messages ----------------------------------------------------------
+# Removes AI co-author trailers (Claude, Codex, Cursor, Copilot, ...) and "Generated with" lines.
+# Install the commit-msg hook type: pre-commit install --hook-type commit-msg
+- id: strip-ai-trailers
+  name: Strip AI attribution from commit message
+  entry: hooks/strip-ai-trailers.sh
+  language: script
+  stages: [commit-msg]
+  always_run: true
