@@ -55,6 +55,7 @@ Human co-authors stay.
 
 ```yaml
 default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]   # otherwise every other hook also runs again at commit-msg
 repos:
   - repo: https://github.com/kwdevx/lint-configs
     rev: v1.5.0
